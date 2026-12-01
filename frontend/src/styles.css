@@ -254,13 +254,18 @@ dd {
   font-weight: 550;
 }
 
-.primary-navigation a {
+.primary-navigation button {
   position: relative;
+  border: 0;
   padding-block: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
   transition: color 160ms ease;
 }
 
-.primary-navigation a::after {
+.primary-navigation button::after {
   position: absolute;
   right: 0;
   bottom: 3px;
@@ -274,11 +279,13 @@ dd {
   transition: transform 160ms ease;
 }
 
-.primary-navigation a:hover {
+.primary-navigation button:hover,
+.primary-navigation button.is-active {
   color: var(--blue-dark);
 }
 
-.primary-navigation a:hover::after {
+.primary-navigation button:hover::after,
+.primary-navigation button.is-active::after {
   transform: scaleX(1);
 }
 
@@ -460,11 +467,9 @@ main.shell {
   display: block;
   margin-top: 5px;
   color: var(--navy);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 22px;
+  font-size: 15px;
   font-weight: 650;
-  letter-spacing: -0.035em;
-  text-align: left;
+  text-align: right;
 }
 
 .aside-copy {
@@ -1268,21 +1273,6 @@ select.form-control {
   line-height: 1.9;
 }
 
-.site-footer {
-  border-top: 1px solid var(--line);
-  background: #fff;
-}
-
-.footer-inner {
-  display: flex;
-  min-height: 62px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  color: #5d6b7e;
-  font-size: 10px;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -1361,16 +1351,18 @@ select.form-control {
     display: grid;
   }
 
-  .primary-navigation a {
+  .primary-navigation button {
+    width: 100%;
     border-bottom: 1px solid #f0f2f5;
     padding: 12px 4px;
+    text-align: right;
   }
 
-  .primary-navigation a:last-child {
+  .primary-navigation button:last-child {
     border-bottom: 0;
   }
 
-  .primary-navigation a::after {
+  .primary-navigation button::after {
     display: none;
   }
 
@@ -1472,13 +1464,6 @@ select.form-control {
     padding: 22px 18px;
   }
 
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    padding-block: 13px;
-  }
 }
 
 @media (max-width: 380px) {

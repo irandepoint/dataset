@@ -1,17 +1,28 @@
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 
-export default function SiteHeader() {
+export type AppPage = "overview" | "execution";
+
+interface SiteHeaderProps {
+  activePage: AppPage;
+  onNavigate: (page: AppPage) => void;
+}
+
+export default function SiteHeader({
+  activePage,
+  onNavigate,
+}: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  function closeMenu() {
+  function navigate(page: AppPage) {
     setMenuOpen(false);
+    onNavigate(page);
   }
 
   function handleNavigationKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.key === "Escape") {
-      closeMenu();
+      setMenuOpen(false);
       menuButtonRef.current?.focus();
     }
   }
@@ -19,7 +30,11 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <a className="brand" href="#top" onClick={closeMenu}>
+        <a
+          className="brand"
+          href="#top"
+          onClick={() => navigate("overview")}
+        >
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 42 42" fill="none">
               <rect x="1" y="1" width="40" height="40" rx="13" />
@@ -27,8 +42,8 @@ export default function SiteHeader() {
             </svg>
           </span>
           <span className="brand-copy">
-            <strong>پیش‌بینی پژوهشی</strong>
-            <span>بیماری عروق کرونر قلب</span>
+            <strong>پیش‌بینی احتمال بیماری عروق کرونر قلب</strong>
+            <span>سامانه پژوهشی پیش‌بینی ۱۰ ساله با یادگیری ماشین</span>
           </span>
         </a>
 
@@ -52,15 +67,22 @@ export default function SiteHeader() {
           aria-label="ناوبری اصلی"
           onKeyDown={handleNavigationKeyDown}
         >
-          <a href="#prediction" onClick={closeMenu}>
-            فرم پیش‌بینی
-          </a>
-          <a href="#model-info" onClick={closeMenu}>
-            اطلاعات مدل
-          </a>
-          <a href="#limitations" onClick={closeMenu}>
-            محدودیت‌ها
-          </a>
+          <button
+            type="button"
+            className={activePage === "overview" ? "is-active" : ""}
+            aria-current={activePage === "overview" ? "page" : undefined}
+            onClick={() => navigate("overview")}
+          >
+            توضیحات پروژه
+          </button>
+          <button
+            type="button"
+            className={activePage === "execution" ? "is-active" : ""}
+            aria-current={activePage === "execution" ? "page" : undefined}
+            onClick={() => navigate("execution")}
+          >
+            اجرای مدل
+          </button>
         </nav>
       </div>
     </header>
