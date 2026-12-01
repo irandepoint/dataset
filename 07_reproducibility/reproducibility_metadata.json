@@ -1,0 +1,64 @@
+{
+    "project": "Framingham 10-Year CHD Prediction",
+    "target": "TenYearCHD",
+    "model_type": "CalibratedClassifierCV",
+    "decision_threshold": 0.15,
+    "calibration_method": "sigmoid",
+    "dataset_shape": [
+        4240,
+        16
+    ],
+    "dataset_sha256": "3b9eb2880cf856481bbd8935226becd88793740a0a19e7e0cae679476f832df1",
+    "feature_columns": [
+        "male",
+        "age",
+        "education",
+        "currentSmoker",
+        "cigsPerDay",
+        "BPMeds",
+        "prevalentStroke",
+        "prevalentHyp",
+        "diabetes",
+        "totChol",
+        "sysBP",
+        "diaBP",
+        "BMI",
+        "heartRate",
+        "glucose"
+    ],
+    "train_shape": [
+        3392,
+        15
+    ],
+    "test_shape": [
+        848,
+        15
+    ],
+    "test_class_distribution": {
+        "0": 719,
+        "1": 129
+    },
+    "python_version": "3.13.18",
+    "pandas_version": "2.2.3",
+    "numpy_version": "2.4.6",
+    "scikit_learn_version": "1.6.1",
+    "joblib_version": "1.6.0",
+    "test_metrics": {
+        "PR-AUC": 0.2915268963941748,
+        "ROC-AUC": 0.6969089282056258,
+        "Brier Score": 0.12134890770309552,
+        "Log Loss": 0.39692108018873995,
+        "Accuracy": 0.6627358490566038,
+        "Precision": 0.2554517133956386,
+        "Recall": 0.6356589147286822,
+        "Specificity": 0.6675938803894298,
+        "F1": 0.36444444444444446,
+        "Balanced Accuracy": 0.6516263975590559
+    },
+    "confusion_matrix": {
+        "TN": 480,
+        "FP": 239,
+        "FN": 47,
+        "TP": 82
+    }
+}
